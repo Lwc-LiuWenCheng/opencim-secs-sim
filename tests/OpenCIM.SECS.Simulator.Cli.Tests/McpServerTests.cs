@@ -31,7 +31,7 @@ public sealed class McpServerTests
             {"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"secs_sim_flush","arguments":{}}}
             {"jsonrpc":"2.0","id":9,"method":"unknown/method"}
             {"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"not_a_tool","arguments":{}}}
-            """.Replace("CONFIG_PATH", configPath, StringComparison.Ordinal));
+            """.Replace("\"CONFIG_PATH\"", JsonSerializer.Serialize(configPath), StringComparison.Ordinal));
         using var input = new MemoryStream(Encoding.UTF8.GetBytes(requests + "\n"));
         using var output = new MemoryStream();
         using var stderr = new StringWriter();
