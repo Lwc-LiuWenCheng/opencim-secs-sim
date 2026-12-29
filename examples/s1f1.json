@@ -1,0 +1,56 @@
+{
+  "format": "secs-sim",
+  "version": 1,
+  "profiles": [
+    {
+      "name": "eqp",
+      "role": "passive",
+      "listenHost": "127.0.0.1",
+      "listenPort": 5000,
+      "deviceId": 1,
+      "replies": [
+        {
+          "stream": 1,
+          "function": 1,
+          "body": {
+            "list": [
+              { "ascii": "SECS-SIM" },
+              { "ascii": "1.0.0" }
+            ]
+          }
+        }
+      ],
+      "sends": [
+        {
+          "name": "CarrierArrived",
+          "stream": 6,
+          "function": 11,
+          "w": true,
+          "body": {
+            "list": [
+              { "uint4": 1001 },
+              { "list": [] }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "host",
+      "role": "active",
+      "remoteHost": "127.0.0.1",
+      "remotePort": 5000,
+      "deviceId": 1,
+      "replies": [],
+      "sends": [
+        {
+          "name": "AreYouThere",
+          "stream": 1,
+          "function": 1,
+          "w": true,
+          "body": null
+        }
+      ]
+    }
+  ]
+}

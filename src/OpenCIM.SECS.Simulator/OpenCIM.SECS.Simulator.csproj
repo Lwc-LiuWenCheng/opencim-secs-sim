@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- SECS/HSMS 会话模拟器核心库，不依赖设备模拟器。 -->
+  <ItemGroup>
+    <PackageReference Include="OpenCIM.SECS.Connector" />
+    <PackageReference Include="OpenCIM.SECS.Contracts" />
+    <PackageReference Include="OpenCIM.SECS.Parser" />
+  </ItemGroup>
+
+</Project>

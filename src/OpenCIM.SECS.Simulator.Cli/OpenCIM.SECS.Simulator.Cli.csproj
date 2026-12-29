@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>secssim</AssemblyName>
+    <RootNamespace>OpenCim.Secs.Simulator.Cli</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <StripSymbols>true</StripSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\OpenCIM.SECS.Simulator\OpenCIM.SECS.Simulator.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Ui\index.html" LogicalName="OpenCIM.SimUi.index.html" />
+    <EmbeddedResource Include="Ui\app.js" LogicalName="OpenCIM.SimUi.app.js" />
+    <EmbeddedResource Include="Ui\style.css" LogicalName="OpenCIM.SimUi.style.css" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="OpenCim.Secs.Simulator.Cli.Tests" />
+  </ItemGroup>
+
+</Project>

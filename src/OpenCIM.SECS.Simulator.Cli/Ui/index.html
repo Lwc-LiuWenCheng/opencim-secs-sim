@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SECS-SIM</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>SECS-SIM</h1>
+      <span id="instance-name" class="tag">-</span>
+      <span id="host-state" class="dot dot-pending" title="宿主状态"></span>
+    </div>
+    <div class="meta" id="host-meta">
+      <span>端口 <strong id="host-port">-</strong></span>
+      <span>配置 <code id="config-path">-</code></span>
+      <span>日志 <code id="log-path">-</code></span>
+    </div>
+    <button id="refresh-btn" class="btn" type="button">刷新</button>
+  </header>
+
+  <div id="banner" class="banner hidden" role="alert">
+    <span id="banner-text"></span>
+    <button id="banner-close" class="btn-link" type="button">关闭</button>
+  </div>
+
+  <main class="layout">
+    <section class="card">
+      <div class="card-head">
+        <h2>Profiles</h2>
+      </div>
+      <div id="profiles" class="profiles"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Sessions</h2>
+        <span class="hint" id="session-count">0</span>
+      </div>
+      <div id="sessions" class="sessions"></div>
+    </section>
+
+    <section class="card logs-card">
+      <div class="card-head">
+        <h2>Logs</h2>
+        <span class="hint" id="log-count">0</span>
+      </div>
+      <div class="filters">
+        <label>kind
+          <select id="filter-kind">
+            <option value="">全部</option>
+            <option value="meta">meta</option>
+            <option value="session">session</option>
+            <option value="rx">rx</option>
+            <option value="tx">tx</option>
+            <option value="error">error</option>
+          </select>
+        </label>
+        <label>session
+          <select id="filter-session">
+            <option value="">全部</option>
+          </select>
+        </label>
+        <label>stream
+          <input id="filter-stream" type="number" min="0" max="127" placeholder="0-127">
+        </label>
+        <label>function
+          <input id="filter-function" type="number" min="0" max="255" placeholder="0-255">
+        </label>
+        <label>event
+          <input id="filter-event" type="text" placeholder="open/selected/...">
+        </label>
+        <label class="check">
+          <input id="filter-live" type="checkbox" checked> Live
+        </label>
+        <button id="filter-apply" class="btn btn-primary" type="button">Apply</button>
+        <button id="filter-clear" class="btn" type="button">Clear</button>
+      </div>
+      <div class="log-wrap">
+        <div id="logs" class="logs" aria-live="polite"></div>
+        <button id="scroll-bottom" class="btn scroll-bottom hidden" type="button">回到底部</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<Project>
+
+  <!-- 根许可证（MITNC-1.1）与 README 随 NuGet 包发布；不写 PackageLicenseExpression。 -->
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+    <None Include="$(MSBuildThisFileDirectory)LICENSE" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="/" Visible="false" />
+  </ItemGroup>
+
+</Project>

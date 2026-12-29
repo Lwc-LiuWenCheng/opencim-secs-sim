@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OpenCIM.SECS.Simulator/OpenCIM.SECS.Simulator.csproj" />
+    <Project Path="src/OpenCIM.SECS.Simulator.Cli/OpenCIM.SECS.Simulator.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OpenCIM.SECS.Simulator.Tests/OpenCIM.SECS.Simulator.Tests.csproj" />
+    <Project Path="tests/OpenCIM.SECS.Simulator.Cli.Tests/OpenCIM.SECS.Simulator.Cli.Tests.csproj" />
+  </Folder>
+</Solution>
