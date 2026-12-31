@@ -25,13 +25,6 @@ jobs:
         with:
           path: opencim-secs-sim
 
-      - name: Checkout core at same tag
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ github.repository_owner }}/opencim-secs
-          ref: ${{ github.ref_name }}
-          path: opencim-secs
-
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
@@ -48,13 +41,9 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - name: Build local core packages
-        working-directory: opencim-secs
-        run: dotnet pack OpenCIM.SECS.slnx -c Release -o ../.local-feed -p:Version="${{ steps.version.outputs.version }}" -p:PackageVersion="${{ steps.version.outputs.version }}" -p:NuGetAudit=false
-
       - name: Restore simulator
         working-directory: opencim-secs-sim
-        run: dotnet restore OpenCIM.SECS.Simulator.slnx --configfile NuGet.ci.config -p:OpenCimSecsVersion="${{ steps.version.outputs.version }}" -p:NuGetAudit=false
+        run: dotnet restore OpenCIM.SECS.Simulator.slnx -p:OpenCimSecsVersion="${{ steps.version.outputs.version }}" -p:NuGetAudit=false
 
       - name: Build simulator
         working-directory: opencim-secs-sim
@@ -66,7 +55,7 @@ jobs:
 
       - name: Restore simulator for AOT RID
         working-directory: opencim-secs-sim
-        run: dotnet restore src/OpenCIM.SECS.Simulator.Cli/OpenCIM.SECS.Simulator.Cli.csproj -r ${{ matrix.rid }} --configfile NuGet.ci.config -p:OpenCimSecsVersion="${{ steps.version.outputs.version }}" -p:NuGetAudit=false
+        run: dotnet restore src/OpenCIM.SECS.Simulator.Cli/OpenCIM.SECS.Simulator.Cli.csproj -r ${{ matrix.rid }} -p:OpenCimSecsVersion="${{ steps.version.outputs.version }}" -p:NuGetAudit=false
 
       - name: Install Native AOT prerequisites (Linux)
         if: runner.os == 'Linux'

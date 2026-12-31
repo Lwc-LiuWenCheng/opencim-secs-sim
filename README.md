@@ -10,9 +10,9 @@ SECS/HSMS 会话模拟器，独立于 EAP 业务。它既是一个可嵌入的 .
 
 ## CI/CD 与发布
 
-- `.github/workflows/ci.yml`：push / PR / 手动触发。检出同一 owner 下的公开 `opencim-secs` 仓库（PR 取目标仓库 owner），把基础库以 `0.0.0-ci` 版本打成临时本地 NuGet 源，通过 `NuGet.ci.config` 还原，然后分别在 Ubuntu/Windows 上构建、测试并做 Native AOT 发布；两个平台都运行 `secssim version` 冒烟并上传可执行文件 artifact。
-- `.github/workflows/release.yml`：`vX.Y.Z` 标签触发。检出 `opencim-secs` 的同名标签，以该标签版本打包并在本地还原；构建时同时覆盖依赖版本和 `secssim` 版本，生成 Linux/Windows AOT 可执行文件，生成 `secssim-linux-x64.tar.gz` / `secssim-win-x64.zip` 并附加到 GitHub Release。
-- 发布列车：先给 `opencim-secs` 打标签并发布 NuGet，再给本仓库打同名标签。Release 会用标签版本覆盖 `OpenCIM.SECS.*` 依赖版本和 `secssim` 自身版本，`secssim version` 会显示该标签版本；本地开发默认使用 `0.1.0`。本仓库自身不发布 NuGet 包，只发布可执行文件。
+- `.github/workflows/ci.yml`：push / PR / 手动触发。在 Ubuntu/Windows 上从 nuget.org 还原 `OpenCIM.SECS.*`（默认版本 `0.1.0`），构建、测试并做 Native AOT 发布；两个平台都运行 `secssim version` 冒烟并上传可执行文件 artifact。
+- `.github/workflows/release.yml`：`vX.Y.Z` 标签触发。从 nuget.org 以同名版本还原 `OpenCIM.SECS.*` 包；构建时同时覆盖依赖版本和 `secssim` 版本，生成 Linux/Windows AOT 可执行文件，生成 `secssim-linux-x64.tar.gz` / `secssim-win-x64.zip` 并附加到 GitHub Release。
+- 发布列车：先给 `opencim-secs` 打标签并发布同名 NuGet 包，再给本仓库打同名标签。Release 会用标签版本指定 `OpenCIM.SECS.*` 依赖版本和 `secssim` 自身版本，`secssim version` 会显示该标签版本；本地开发默认使用 `0.1.0`。本仓库自身不发布 NuGet 包，只发布可执行文件。
 
 ## 仓库内容
 
@@ -34,17 +34,7 @@ dotnet build OpenCIM.SECS.Simulator.slnx -c Release -p:NuGetAudit=false -warnase
 dotnet test OpenCIM.SECS.Simulator.slnx -c Release --no-build
 ```
 
-本地联调或 CI 验证尚未发布的核心库时，使用 `NuGet.ci.config`。它把 `OpenCIM.*` 映射到同级目录的 `../.local-feed`：
-
-```bash
-# 在 opencim-secs 仓库（与本仓库同级）
-dotnet pack OpenCIM.SECS.slnx -c Release -o ../.local-feed
-
-# 在 opencim-secs-sim 仓库
-dotnet restore OpenCIM.SECS.Simulator.slnx --configfile NuGet.ci.config
-dotnet build OpenCIM.SECS.Simulator.slnx -c Release --no-restore -p:NuGetAudit=false -warnaserror
-dotnet test OpenCIM.SECS.Simulator.slnx -c Release --no-build --no-restore
-```
+`OpenCimSecsVersion` 默认 `0.1.0`，可用 `-p:OpenCimSecsVersion=<版本>` 覆盖。
 
 ## Native AOT 发布
 
